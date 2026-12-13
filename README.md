@@ -55,16 +55,17 @@ python -c "from reduction import maximum; print(maximum(7,40), maximum(11,60))"
 With Git and elan installed, run the following from the project root. Lean 4.36.0 and the Mathlib revision are pinned.
 
 ~~~sh
-lake exe cache get Mathlib.FieldTheory.Finite.Basic Mathlib.Algebra.MvPolynomial.Eval Mathlib.Tactic.LinearCombination Mathlib.Tactic.Ring
+lake exe cache get Mathlib.FieldTheory.Finite.Basic Mathlib.Algebra.MvPolynomial.Eval Mathlib.Tactic.LinearCombination Mathlib.Tactic.Ring Mathlib.Tactic.IntervalCases
 lake build
 ~~~
 
 | File | What Lean checks |
 |---|---|
 | [Extremal.lean](Extremal.lean) | In the explicit coefficient and point parameterizations, both the upper bounds and witnesses for degrees 7, 10 and 12 over arbitrary finite fields. These theorems use only standard Lean axioms. The parameters $A,B,D,E$ in degree 10 correspond to $A,B,C,D$ in the short note. |
+| [Representatives.lean](Representatives.lean) | Exhaustion of the possible monomial exponents in the three degrees and direct evaluation at the four strata of representatives. The combined theorem `Weighted235.Low.lowDegrees` uses only standard Lean axioms. |
 | [KernelForm.lean](KernelForm.lean) | The displayed polynomial is nonzero and evaluates to zero on every triple over the field. Standard Lean axioms only. |
 | [Reduction.lean](Reduction.lean) | The finite inequality checks in Section 4 of the long note, with actual exponent tuples and one `native_decide` computation. The latter adds trust in Lean's native compiler and runtime. |
 
-The rational point parametrization, identification of the monomial lists, classification of all maximizers in the three degrees, and the all-degree geometric proof remain written mathematics. The all-degree theorem has **not** been fully formalized. The [Python verification](reduction.py) and the Lean arithmetic check use different enumerations.
+The bijection between geometric rational points and the representatives, the passage from an arbitrary weighted polynomial to the explicit coefficient forms, the full equality classification and the all-degree geometric argument remain written mathematics. The all-degree theorem has **not** been fully formalized. The [Python verification](reduction.py) and the Lean arithmetic check use different enumerations.
 
 Research draft, 13 December 2026. OpenAI ChatGPT/Codex contributed to problem selection, mathematical reasoning, implementation and writing. This work has not been peer reviewed. No priority claim is made.
