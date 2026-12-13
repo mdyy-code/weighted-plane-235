@@ -1,0 +1,12 @@
+name = "plane235"
+version = "1.0.0"
+defaultTargets = ["Plane235"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "Plane235"
+globs = ["Extremal","Reduction","KernelForm"]

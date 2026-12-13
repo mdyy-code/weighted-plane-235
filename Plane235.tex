@@ -1,0 +1,508 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=27mm,right=27mm,top=27mm,bottom=27mm,headheight=14pt,headsep=11pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+\definecolor{ink}{RGB}{24,57,85}
+\definecolor{quiet}{RGB}{72,86,99}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={Rational zeros on the weighted projective plane with weights 2, 3 and 5},
+  pdfsubject={Weighted projective Reed-Muller codes over finite fields}]{hyperref}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\makeatletter
+\def\ps@note{%
+  \def\@oddhead{\small\color{quiet}\itshape Rational zeros on the weighted plane of type $(2,3,5)$\hfil
+    \normalfont\small\color{quiet}13 December 2026}%
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{\hfil\small\color{quiet}\thepage\hfil}%
+  \let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{note}
+\newcommand{\heading}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\result}[1]{\par\medskip\noindent{\bfseries\color{ink}#1}\enspace}
+\newcommand{\finish}{\unskip\nobreak\hfill\penalty50\hskip1em\hbox{}\nobreak\hfill$\square$\par}
+
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\F}{\mathbb F_q}
+\newcommand{\X}{\mathbb P(2,3,5)}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\subhead}[1]{\subsection[#1]{\color{ink}#1}}
+\renewcommand{\arraystretch}{1.15}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Rational zeros on the weighted projective plane\\[4pt]
+with weights 2, 3 and 5\par}
+\medskip
+{\small\color{quiet} Research preprint \quad$\cdot$\quad 13 December 2026}
+\end{center}
+
+\begin{abstract}
+We determine the maximum number of rational zeros of a nonzero form of every
+attainable degree on $\X$ over every finite field. The answer is the larger
+of two explicit counts. A monomial times a product of binomials of weights
+five and six always attains it. Two counts on a grid reduce the proof to a
+finite arithmetic check in degrees at most $72$ and nine small-field arguments.
+We also classify all maximizers in the three degrees conjectured by Nardi
+and San-Jos\'e and correct five entries in their table of zero counts.
+\end{abstract}
+
+\heading{An exact formula in every degree}\label{sec:formula}
+
+Let $q$ be a prime power and give $x,y,z$ weights $2,3,5$, respectively.
+Let $e_q(d)$ be the maximum number of zeros on $X(\F)$, where $X=\X$,
+of a nonzero weighted homogeneous polynomial of degree $d$ over $\F$.
+A nonzero polynomial is allowed to vanish at every rational point.
+The constant case gives $e_q(0)=0$, and degree one has no nonzero forms.
+
+Nardi and San-Jos\'e \cite{zeros} determined the analogous maximum when the
+smallest weight is one. Their Example~4.5 proposes values for $e_q(7)$,
+$e_q(10)$ and $e_q(12)$. Our formula gives all three, and Appendix~\ref{app:low}
+proves them directly with their equality cases. For related bounds on
+weighted projective Reed--Muller codes see \cite{codes}.
+
+\result{Theorem 1.} For $d\ge 2$ set $D_q(d)=q^2+q+1-e_q(d)$. Write $[P]$
+for the indicator of $P$ and $a_+=\max(a,0)$. Put
+\[
+ N=\floor{\frac{d-5}{6}}-[6\mid d],\qquad
+ M=\floor{\frac{d-5}{5}},\qquad A=q(q-1-N)_+.
+\]
+For $d\ge10$ set
+\[
+ B=\begin{cases}
+ (q-M)_+(q-1) & d\not\equiv 1\pmod 5,\\
+ (q-M+1)_+(q-2) & d\equiv 1\pmod 5 .
+ \end{cases}
+\]
+Then
+\begin{equation}\label{eq:closed}
+ \boxed{\displaystyle D_q(d)=
+ \begin{cases}
+ A & 2\le d\le 9,\\
+ \min\{A,B\} & d\ge10 .
+ \end{cases}}
+\end{equation}
+In particular $e_q(7)=2q+1$ and $e_q(10)=e_q(12)=3q$.
+
+\newpage
+\heading{Rational points and extremal constructions}\label{sec:construction}
+Rational points are Frobenius-fixed classes of nonzero geometric triples for
+the action $\lambda\cdot(x,y,z)=(\lambda^2x,\lambda^3y,\lambda^5z)$.
+The four disjoint strata have the following coordinates.
+\[
+\begin{array}{lll}
+ \hline
+ xy\ne0 & s=z/(xy),\quad t=y^2/x^3 & \F\times\F^\times\\
+ y=0,\ x\ne0 & V=z^2/x^5 & \F\\
+ x=0,\ y\ne0 & W=z^3/y^5 & \F\\
+ x=y=0 & [0:0:1] & \text{one point}\\
+ \hline
+\end{array}
+\]
+On the first stratum scaling by $x/y$ gives the unique representative
+$(1/t,1/t,s/t^2)$. For two coordinates $a,b$ of coprime weights $m,n$
+with $a\ne0$, the ratio $b^m/a^n$ classifies geometric classes. Indeed, if
+two pairs with both coordinates nonzero have the same ratio, their coordinate
+ratios $u,w$ satisfy $w^m=u^n$. For $mi+nj=1$, the scalar $u^iw^j$ has
+$m$th and $n$th powers $u$ and $w$. Every nonzero parameter $v$ is attained
+by $(v^{-j},v^i)$, and zero gives just the class with $b=0$. Frobenius acts
+on each parameter by the $q$th power. Thus $\#X(\F)=q^2+q+1$.
+
+\result{Product construction.}
+Use nonnegative integers $u,v,k,\ell$ satisfying
+\begin{equation}\label{eq:tuple}
+ 2u+3v+5k+6\ell=d,\quad k\le q,\quad \ell\le q-1,\quad
+ k>0\ \Longrightarrow\ u,v\ge1 .
+\end{equation}
+For $S\subseteq\F$ and $T\subseteq\F^\times$ of sizes $k,\ell$, respectively,
+take
+\[
+ x^uy^v\prod_{\alpha\in S}(z-\alpha xy)
+ \prod_{\beta\in T}(y^2-\beta x^3).
+\]
+This form has support, or number of nonzeros, equal to
+\begin{equation}\label{eq:cost}
+ (q-k)(q-1-\ell)+q[u=0]+q[v=0].
+\end{equation}
+The first term counts the open grid after deleting $k$ values of $s$ and
+$\ell$ values of $t$. Each boundary contributes $q$ precisely when its
+vanishing coordinate has exponent zero in $x^uy^v$, in which case $k=0$.
+The vertex is always a zero. The support is independent of representatives.
+
+Write $D^*$ for the minimum of \eqref{eq:cost} subject to \eqref{eq:tuple}.
+It exists since $d\ge2$ is a sum of twos and threes. The construction gives
+$D_q(d)\le D^*$. For later use, the remainder $r=d-5k-6\ell$ admits
+$2u+3v=r$ with $u,v\ge1$ exactly when
+\begin{equation}\label{eq:R}
+ r\in R=\{5\}\cup\{7,8,\ldots\},
+\end{equation}
+as follows by subtracting five. Outside $R$ the only possibilities have
+$k=0$ and $r=0,2,3,4,6$. They give two boundary contributions at $r=0$
+and one otherwise.
+
+\newpage
+\heading{Minimizing the construction}\label{sec:min}
+
+We first show that $D^*$ equals the right side of \eqref{eq:closed}.
+For $k=0$ write $d=6a_0+b_0$, $0\le b_0<6$. The cost divided by $q$ is
+$q-1-\ell+[u=0]+[v=0]$. With the cap $\ell\le q-1$ temporarily removed,
+the maximum of $\ell-[u=0]-[v=0]$ is $N$ from Theorem~1.
+Indeed the largest $\ell$ and its penalties are
+\[
+\begin{array}{c|cccc}
+ b_0 &0&1&2,3,4&5\\ \hline
+ \ell_{\max} &a_0&a_0-1&a_0&a_0\\
+ {[u=0]+[v=0]} &2&0&1&0\\
+ N&a_0-2&a_0-1&a_0-1&a_0
+\end{array}
+\]
+by \eqref{eq:R}. Reducing $\ell$ cannot improve the result, since at
+$b_0=0$ the next smaller choice still pays one penalty. If $N\ge q-1$,
+the remainder at $\ell=q-1$ lies in $R$. If $N<q-1$ and the cap rules
+out $\ell_{\max}$, then $b_0=0$, $a_0=q$ and $\ell=q-1$ gives the same
+optimum with one penalty. The minimum for $k=0$ is therefore $A$.
+
+For $d<10$ this exhausts the possibilities. For $d\ge10$ and $M>q$,
+take $k=q,\ell=0$, since $d-5q\ge10$. This gives $B=0$.
+Suppose now $1\le M\le q$ and $k>0$. Then $m=k+\ell\le M$ and
+\[
+ (q-k)(q-1-\ell)=q(q-1-m)+k(1+\ell)
+ \ge q(q-1-m)+m=(q-m)(q-1).
+\]
+If $d\not\equiv1\pmod5$, take $k=M,\ell=0$ for equality at $m=M$.
+Otherwise $d=5M+6$, and $m=M$ forces $\ell=1$ by \eqref{eq:R}.
+Taking $k=M-1,\ell=1$ has cost $(q-M+1)(q-2)$, less than the lower
+bound for $m\le M-1$ by $q-M+1$. When $M=1$ this construction belongs
+to the $k=0$ case and still gives the stated minimum. This proves the formula
+for $D^*$.
+
+\heading{Two ways to count on the grid}\label{sec:grid}
+
+It remains to prove that every nonzero form $f$ has support at least $D^*$.
+For each active monomial $x^py^hz^\nu$ put $A'=p+\nu$ and $B'=h+\nu$.
+Thus $2A'+3B'=d$. Let $a=\min A'$ and $b=\min B'$ over these monomials.
+Since solutions differ by multiples of $(-3,2)$, there is an integer
+$L\ge0$ such that the active pairs occur among
+\[
+ A_i=a+3(L-i),\qquad B_i=b+2i,\qquad 0\le i\le L,\qquad
+ d=2a+3b+6L .
+\]
+The extreme indices both occur. The width $L$ depends on the actual
+monomials of $f$ and can be smaller than the width in degree $d$.
+
+\newpage
+\result{Common roots.}
+For $m_i=\min(A_i,B_i)$ let $c_{i\nu}$ be the coefficient of
+$x^{A_i-\nu}y^{B_i-\nu}z^\nu$ for $0\le\nu\le m_i$. Put
+\begin{equation}\label{eq:poly}
+ F_i(s)=\sum_{\nu=0}^{m_i}c_{i\nu}s^\nu,\qquad
+ P_s(t)=\sum_{i=0}^L F_i(s)t^i .
+\end{equation}
+On $xy\ne0$ the form equals $x^{a+3L}y^bP_s(t)$. Both $F_0,F_L$ are
+nonzero. Let $K$ be the number of common roots of all $F_i$ in $\F$.
+The endpoint degrees imply $K\le\min(a,b)$. Put
+$\ell=\min(L,q-1)$ and $H=q-1-\ell$. For each of the $q-K$ values of
+$s$ for which $P_s$ is nonzero, at least $H$ values of $t$ survive.
+
+If $a,b>K$, take $k=K$, $u=a-K+3(L-\ell)$ and $v=b-K$. This gives
+a construction of cost $(q-K)H$, at most the open support.
+
+Suppose $K>0$ and $b=K$. Then $\deg F_0=K$ and $c_{0K}\ne0$.
+On $y=0,\ xz\ne0$ the surviving terms have $\nu=K+2i$.
+Dividing by $x^{a+3L-K}z^K$ gives a polynomial in $V$ of degree at most
+$L$ with nonzero constant term. Thus this boundary adds at least $H$ points.
+If $a=K$ instead, use $x=0,\ yz\ne0$ and divide by $y^{b+2L-K}z^K$
+to get the same conclusion with $W$. In either case take
+\[
+ k=K-1,\qquad u=a-k+3(L-\ell),\qquad v=b-k .
+\]
+The cost $(q-K+1)H$ is again a lower bound for the support.
+
+\result{Reduction to bounded degree.}
+Only $K=0$ remains. When $2a+3b\in R$, choose $k=0$ and the same $\ell$.
+The remainder belongs to $R$ and the cost is $qH$. Otherwise
+\begin{equation}\label{eq:ends}
+ (a,b)\in\mathcal E=\{(0,0),(1,0),(2,0),(3,0),(0,1),(0,2)\}.
+\end{equation}
+For $L\ge12$, choose $k=\min(q,L+1)$ and $\ell=0$. Then
+$d-5k\ge L-5\ge7$ and $(q-k)(q-1)\le qH$. Indeed the cost vanishes
+for $k=q$, and for $k=L+1<q$ the difference is $q-1-L$.
+We are left with \eqref{eq:ends} and $0\le L\le11$, hence $d\le72$.
+
+\result{The leading coefficient in $z$.}
+Let $j$ be the highest exponent of $z$ in $f$, write $r=d-5j$ and
+let $g_j(x,y)$ be the coefficient of $z^j$. Then $r\ge0$ and $r\ne1$.
+There are $h+1$ solutions of $2p+3m=r$ in nonnegative integers, where
+\[
+ h=\floor{r/6}-[r\equiv 1\pmod6].
+\]
+Indeed $0\le m\le\floor{r/3}$ and $m$ has the parity of $r$.
+On the open stratum $g_j$ thus becomes a nonzero polynomial in $t$
+of degree at most $h$, up to a nonvanishing monomial factor.
+
+\newpage
+For each $t$ at which $g_j$ survives at most $j$ values of $s$ can be roots.
+Combining this with the common-root count at $K=0$ gives open support
+at least $\max(P_1,P_2)$, where
+\begin{equation}\label{eq:P}
+ P_1=q(q-1-L)_+,\qquad
+ P_2=(q-j)_+(q-1-h)_+ .
+\end{equation}
+
+\result{The coordinate lines.}
+The two boundary strata and the vertex together contribute at least
+$C=C_y+C_x+[r=0,\ j>0]$, where
+\[
+ C_y=\begin{cases}
+ \max(1,q-\min(L,\floor{j/2})) & b=0,\\
+ (q-1-\floor{j/2})_+ & b>0,\ j>0,\ r\in\{0,2,4\},\\
+ 0 & \text{otherwise},
+ \end{cases}
+\]
+\[
+ C_x=\begin{cases}
+ \max(1,q-\min(L,\floor{j/3})) & a=0,\\
+ (q-1-\floor{j/3})_+ & a>0,\ j>0,\ r\in\{0,3\},\\
+ 0 & \text{otherwise}.
+ \end{cases}
+\]
+For $b=0$, $F_0$ is a nonzero constant. The restriction of $f/x^{d/2}$
+to $y=0,\ x\ne0$ is a polynomial in $V$ of degree at most
+$\min(L,\floor{j/2})$, nonzero at zero. If $b>0$ and $r\in\{0,2,4\}$,
+then $g_j$ is a scalar multiple of $x^{r/2}$. On $y=0,\ xz\ne0$ its term
+survives. Dividing by $x^{r/2}z^j$ gives a nonzero polynomial in $1/V$
+of degree at most $\floor{j/2}$, since the surviving exponents of $z$
+differ by even integers. For $x=0$ use $W$ and multiples of three instead.
+The vertex contributes one if $g_j$ is a nonzero constant.
+
+\heading{Finite arithmetic check}\label{sec:arithmetic}
+The calculation in \code{reduction.py} checks
+$C+\max(P_1,P_2)\ge D^*$ except in the nine rows of Appendix~\ref{app:nine}.
+The following bounds specify the entire check, which uses only integers.
+
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item Take $(a,b)\in\mathcal E$, $0\le L\le11$ with $d=2a+3b+6L>0$,
+and $0\le j\le\floor{d/5}$ with $d-5j\ne1$. This gives $553$ tuples,
+possibly including unrealizable ones.
+\item For each $q\in\{2,3,4,5,7,8,9,11,13\}$ compare the two lower bounds
+with the minimum in \eqref{eq:cost}. Exactly nine of the $4\,977$
+comparisons fail.
+\item For $q\ge16$, we have $j,k\le14$ and $h,\ell\le12$. All truncations
+stabilize and the list of constructions is independent of $q$.
+Each $C+P_i$ and each cost $U$ is a monic quadratic in $q$.
+For each tuple the check finds a single $i$ and a single construction
+for which $\Delta=C+P_i-U$ satisfies $\Delta(17)\ge\Delta(16)\ge0$.
+Since $\Delta$ is affine, the bound follows for every $q\ge16$.
+\end{enumerate}
+Appendix~\ref{app:nine} settles the nine remaining cases and completes
+the proof of Theorem~1.\finish
+
+\newpage
+\heading{Evaluation kernels and corrected counts}\label{sec:kernel}
+
+There exists a nonzero form of degree $d$ vanishing on every rational point
+exactly when
+\begin{equation}\label{eq:kernel}
+ d-5q\in R\qquad\text{or}\qquad d-6(q-1)\in R .
+\end{equation}
+Indeed zero cost in \eqref{eq:cost} forces $u,v>0$ and either $k=q$ or
+$\ell=q-1$. Adding a multiple of five or six to an element of $R$ keeps
+it in $R$. Conversely one can take the relevant full set of factors.
+The first degree with a nontrivial evaluation kernel is therefore
+\[
+ \min(5q+5,6q-1).
+\]
+This initial degree also follows directly from earlier work. The numerical
+semigroup generated by $2,3,5$ is symmetric, since its only gap is one.
+The four binomials in \c{S}ahin \cite[Proposition~5.10]{sahin} specialize to
+generators of degrees $6q-1,10q-3,15q-7,5q+5$. The fourth is
+\[
+ G_q=xyz\bigl(z^{q-1}-(xy)^{q-1}\bigr).
+\]
+On $xy\ne0$ its vanishing follows from $s^q=s$ and the factor $xy$
+handles the remaining strata. This argument is independent of the finite
+arithmetic check.
+
+In Example~4.8 of \cite{zeros}, injectivity of evaluation through degree
+$6q-2$ is used to infer zero counts from minimum distances. The fourth
+generator shows that injectivity fails in the following five cases.
+We checked the corresponding entries of Table~1 both in the preprint and
+in the published article.
+\begin{center}
+\begin{tabular}{ccccc}
+\hline
+$q$ & $d$ & Table 1 & $e_q(d)$ & Vanishing form\\
+\hline
+$7$ & $40$ & $51$ & $57$ & $G_7$\\
+$11$ & $60$ & $123$--$128$ & $133$ & $G_{11}$\\
+$11$ & $62$ & $124$--$128$ & $133$ & $xG_{11}$\\
+$11$ & $63$ & $124$--$128$ & $133$ & $yG_{11}$\\
+$11$ & $64$ & $124$--$128$ & $133$ & $x^2G_{11}$\\
+\hline
+\end{tabular}
+\end{center}
+In contrast, at $q=11$ and $d=61$ neither condition in \eqref{eq:kernel}
+holds. Formula~\eqref{eq:closed} gives $D_{11}(61)=9$ and $e_{11}(61)=124$.
+The minimum distance of a code excludes the zero word, while $D_q(d)$
+excludes only the zero polynomial. We make no claim about the minimum
+distance in degrees with a nonzero kernel.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{zeros} J. Nardi and R. San-Jos\'e, Maximum number of zeroes of
+polynomials on weighted projective spaces over a finite field,
+\emph{Bull. Lond. Math. Soc.} \textbf{58} (2026), no.~6,
+\href{https://doi.org/10.1112/blms.70417}{doi:10.1112/blms.70417}.
+Preprint \href{https://arxiv.org/abs/2507.22597}{arXiv:2507.22597}.
+\bibitem{codes} J. Nardi and R. San-Jos\'e, Structure of weighted
+projective Reed--Muller codes, \href{https://arxiv.org/abs/2603.24397}{arXiv:2603.24397}.
+\bibitem{sahin} M. \c{S}ahin, Computing vanishing ideals for toric codes,
+\href{https://arxiv.org/abs/2207.01061}{arXiv:2207.01061}, Proposition~5.10.
+\end{thebibliography}
+\noindent\textbf{Disclosure.}
+OpenAI ChatGPT/Codex contributed to the mathematical arguments, literature
+search, writing and computations. This preprint has not undergone independent
+peer review. No priority claim is made.
+\endgroup
+
+\newpage
+\appendix
+\heading{Nine boundary estimates}\label{app:nine}
+
+We use the notation of Section~\ref{sec:grid}. Each row has $a=0$ or $b=0$,
+so one endpoint in \eqref{eq:poly} is a nonzero constant and $K=0$.
+Write $w$ for the open support. A column fixes $s$ and varies
+$t\in\F^\times$. The final column of the table is the guaranteed support
+$B_0$ on the boundary associated with the constant endpoint.
+\begin{center}
+\small
+\begin{tabular}{rrrrrrlrr}
+\hline
+$q$&$d$&$j$&$a$&$b$&$L$&$(m_0,\ldots,m_L)$&$D^*$&$B_0$\\
+\hline
+4&22&4&2&0&3&$0,2,4,2$&3&2\\
+4&24&4&3&0&3&$0,2,4,3$&3&2\\
+7&32&6&1&0&5&$0,2,4,6,4,1$&12&4\\
+7&34&6&2&0&5&$0,2,4,6,5,2$&12&4\\
+8&44&8&1&0&7&$0,2,4,6,8,7,4,1$&7&4\\
+8&46&8&2&0&7&$0,2,4,6,8,8,5,2$&6&4\\
+9&44&8&1&0&7&$0,2,4,6,8,7,4,1$&16&5\\
+9&51&9&0&1&8&$1,3,5,7,9,9,6,3,0$&7&6\\
+11&56&10&1&0&9&$0,2,4,6,8,10,10,7,4,1$&18&6\\
+\hline
+\end{tabular}
+\end{center}
+For $b=0$ the restriction to $y=0,\ x\ne0$, divided by $x^{d/2}$, is
+$\sum_{i=0}^L c_{i,2i}V^i$. Coefficients outside their range are zero.
+Its constant term is $F_0\ne0$, so $B_0=q-\floor{j/2}$ works.
+For $a=0$ use $\sum_{i=0}^L c_{i,3(L-i)}W^{L-i}$ and $B_0=q-\floor{j/3}$.
+Suppose the total support is below $D^*$, so $w\le D^*-1-B_0$.
+
+\result{Case $L=q-2$.}
+Normalize $F_0=1$. Each column has at least one supported point by its
+degree bound. The table forces all columns to have weight one, with at
+most one exception of weight two at $(q,d)=(9,44)$. A column supported only
+at $\theta$ must be $\sum_{i=0}^{q-2}(t/\theta)^i$, by its prescribed
+$q-2$ roots and constant term. Hence $F_i(s)=F_1(s)^i$ and
+$F_1(s)F_L(s)=1$ there. The polynomial $F_1F_L-1$ has degree at most
+four and at least $q-1>4$ roots. Thus $F_1,F_L$ are nonzero constants.
+The degree list forces every $F_i$ to be constant, with the sole possible
+exception of $F_4$ at $(9,44)$. If $F_4$ changes in the last column, this
+column differs from a fixed weight-one column by $ct^4$ with $c\ne0$.
+Its weight is at least $q-2=7$, impossible. Thus $j=0$, a contradiction.
+
+\result{Case $L=q-1$.}
+For $q=4$ we have $w=0$. For $q=8,9$ we have $w\le2$, hence at least
+$q-2$ zero columns. Since $t^{q-1}=1$, each of $F_0+F_L,F_1,\ldots,F_{L-1}$
+vanishes there. By the degree list only $F_3,F_4,F_5$ can survive as
+functions. After division by $t^3$ a nonzero column has weight at least
+$q-3$, so again $w=0$.
+
+In all five rows, $F_0+F_L=0$ identically and each interior $F_i$ is a
+scalar multiple of $s^q-s$. Both endpoints are constant. No interior term
+of $z$-degree one survives on the chosen boundary, since $A_i,B_i>1$
+for $0<i<L$. The restriction is therefore $A+B'V^{q/2}$ for $q=4,8$
+or $A+B'W^{q/3}$ for $q=9$, with $A\ne0$. The power maps are field
+automorphisms, so this boundary alone supplies at least $q-1\ge D^*$
+points, a contradiction.\finish
+
+\newpage
+\heading{All maximizers in degrees 7, 10 and 12}\label{app:low}
+
+The following gives a direct proof of the three values proposed in
+\cite[Example~4.5]{zeros}. It uses the coordinates in Section~\ref{sec:construction}
+and is independent of the finite arithmetic check.
+
+\result{Theorem 2.} Up to multiplication by nonzero scalars, the maximizers
+are as follows, with parameters in $\F$.
+\begin{center}
+\begin{tabular}{ccl}
+\hline
+$d$ & $e_q(d)$ & Maximizing forms\\
+\hline
+$7$ & $2q+1$ & $x(Axy+Bz)$, \quad $(A,B)\ne(0,0)$\\
+$10$ & $3q$ & $xy(z-\alpha xy)$\\
+$12$ & $3q$ & $x^2y(z-\alpha xy)$ or
+ $x(z-\alpha xy)(z-\beta xy)$, \quad $\alpha\ne\beta$\\
+\hline
+\end{tabular}
+\end{center}
+For $q=2$ and $d=12$ there is exactly one additional maximizer,
+\[
+ x^6+x^3y^2+x^2yz+xz^2.
+\]
+
+\result{Degree 7.}
+The two available monomials give precisely $x(Axy+Bz)$.
+There are always $q+1$ zeros on $x=0$. For $B=0$ all $q$ points
+on $y=0,\ x\ne0$ also vanish and there are no others.
+For $B\ne0$ this stratum contributes one point at $V=0$, and the open
+stratum contributes $q-1$ points at $s=-A/B$. The count is always $2q+1$.
+
+\result{Degree 10.}
+Write $f=Ax^5+Bx^2y^2+Cxyz+Dz^2$. The open equation is
+$A+t(B+Cs+Ds^2)=0$. The line $x=0$ contributes $q+1$ zeros for $D=0$
+and one otherwise. On $y=0,\ x\ne0$ the equation is $A+DV=0$.
+
+For $A\ne0$, each $s$ gives at most one $t$. With $D=0$ the total
+is at most $2q+1$, and with $D\ne0$ it is at most $q+2$.
+Both are strictly below $3q$. For $A=0,D\ne0$ there are at most two
+roots in $s$, hence at most $2(q-1)+2=2q$ zeros. When $A=D=0$
+both boundaries vanish, contributing $2q+1$ points. The remaining
+$q-1$ zeros occur precisely when $C\ne0$, as claimed.
+
+\result{Degree 12.}
+Write $f=Ax^6+Bx^3y^2+Cy^4+Dx^2yz+Exz^2$. The open equation and the
+one on $y=0,\ x\ne0$ are
+\[
+ A+t(B+Ds+Es^2)+Ct^2=0,\qquad A+EV=0 .
+\]
+If $C\ne0$ the line $x=0$ contributes one point. For $A=0$ division by
+$t$ determines at most one $t$ per $s$, giving at most $2q+1$ zeros.
+For $AC\ne0$ the total is at most $q\min(2,q-1)+2<3q$.
+
+If $C=0$ and $A\ne0$ there are at most $q$ open zeros and $q+2$ boundary
+zeros. Equality with $3q$ requires $q=2$, $E\ne0$ and $B+Ds+Es^2$
+nonzero at both $s=0,1$. These conditions force $A=B=D=E=1$ and
+conversely give six zeros.
+
+Finally let $A=C=0$. If $E=0$ the boundaries give $2q+1$ zeros, and
+$B+Ds=0$ adds $q-1$ precisely when $D\ne0$. If $E\ne0$ the boundaries
+give $q+2$ zeros, and we attain $3q$ precisely when the quadratic in $s$
+has two distinct roots in $\F$. This yields the listed families.\finish
+
+\result{Counts.}
+The numbers of maximizing forms up to scalars are $q+1$, $q$ and
+$q+\binom q2+[q=2]$, respectively. These count forms, with unordered
+pairs of roots in the last family. The program \code{check\_low.py}
+provides finite checks of this classification.
+\end{document}
